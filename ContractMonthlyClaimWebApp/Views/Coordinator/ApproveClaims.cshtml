@@ -1,0 +1,30 @@
+﻿@model IEnumerable<ContractMonthlyClaimWebApp.Models.Claim>
+
+<h2>Pending Claims</h2>
+
+<table border="1">
+    <tr>
+        <th>Lecturer ID</th>
+        <th>Contract ID</th>
+        <th>Hours Worked</th>
+        <th>Hourly Rate</th>
+        <th>Notes</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var claim in Model)
+    {
+        <tr>
+            <td>@claim.LecturerID</td>
+            <td>@claim.ContractID</td>
+            <td>@claim.HoursWorked</td>
+            <td>@claim.HourlyRate</td>
+            <td>@claim.Notes</td>
+            <td>@claim.Status</td>
+            <td>
+                <a asp-action="Approve" asp-route-id="@claim.ClaimID">Approve</a> |
+                <a asp-action="Reject" asp-route-id="@claim.ClaimID">Reject</a>
+            </td>
+        </tr>
+    }
+</table>

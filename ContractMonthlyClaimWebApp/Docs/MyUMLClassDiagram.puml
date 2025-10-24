@@ -1,0 +1,42 @@
+@startuml
+class Lecturer {
+    +int LecturerID
+    +string Name
+    +string Email
+}
+
+class Contract {
+    +int ContractID
+    +int LecturerID
+    +Date StartDate
+    +Date EndDate
+    +decimal Rate
+}
+
+class Claim {
+    +int ClaimID
+    +int ContractID
+    +int Month
+    +int Year
+    +decimal Amount
+    +string Status
+}
+
+class Approval {
+    +int ApprovalID
+    +int ClaimID
+    +int ApproverID
+    +string Status
+}
+
+class Document {
+    +int DocumentID
+    +int ClaimID
+    +string FilePath
+}
+
+Lecturer "1" -- "0..*" Contract
+Contract "1" -- "0..*" Claim
+Claim "1" -- "0..*" Approval
+Claim "1" -- "0..*" Document
+@enduml

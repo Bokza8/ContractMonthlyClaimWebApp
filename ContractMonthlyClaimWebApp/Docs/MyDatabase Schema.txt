@@ -1,0 +1,45 @@
+-- Lecturer Table
+CREATE TABLE Lecturer (
+    LecturerID INT PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) NOT NULL
+);
+
+-- Contract Table
+CREATE TABLE Contract (
+    ContractID INT PRIMARY KEY,
+    LecturerID INT NOT NULL,
+    StartDate DATE,
+    EndDate DATE,
+    Rate DECIMAL(10,2),
+    FOREIGN KEY (LecturerID) REFERENCES Lecturer(LecturerID)
+);
+
+-- Claim Table
+CREATE TABLE Claim (
+    ClaimID INT PRIMARY KEY,
+    ContractID INT NOT NULL,
+    Month INT NOT NULL,
+    Year INT NOT NULL,
+    Amount DECIMAL(10,2),
+    Status VARCHAR(50),
+    FOREIGN KEY (ContractID) REFERENCES Contract(ContractID),
+    CONSTRAINT UQ_Claim UNIQUE (ContractID, Month, Year)
+);
+
+-- Approval Table
+CREATE TABLE Approval (
+    ApprovalID INT PRIMARY KEY,
+    ClaimID INT NOT NULL,
+    ApproverID INT NOT NULL,
+    Status VARCHAR(50),
+    FOREIGN KEY (ClaimID) REFERENCES Claim(ClaimID)
+);
+
+-- Document Table
+CREATE TABLE Document (
+    DocumentID INT PRIMARY KEY,
+    ClaimID INT NOT NULL,
+    FilePath VARCHAR(255),
+    FOREIGN KEY (ClaimID) REFERENCES Claim(ClaimID)
+);
